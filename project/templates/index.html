@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Spam Detector</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+      <header class="header">
+        <div class="header-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <h1 class="header-title">Spam Detector</h1>
+        <p class="header-subtitle">AI-powered email &amp; SMS spam detection using deep learning</p>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          LSTM Neural Network &bull; 90%+ Accuracy
+        </div>
+      </header>
+
+      <main class="card">
+        <div class="card-inner">
+          <label class="input-label" for="message-input">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            Paste your message here
+          </label>
+          <div class="textarea-wrapper">
+            <textarea
+              id="message-input"
+              class="message-input"
+              placeholder="Enter an email or SMS message to analyze..."
+              rows="6"
+              maxlength="5000"
+            ></textarea>
+            <div class="char-counter"><span id="char-count">0</span> / 5000</div>
+          </div>
+
+          <div class="examples-section">
+            <p class="examples-title">Quick examples:</p>
+            <div class="examples-grid">
+              <button class="example-btn example-spam" onclick="loadExample('spam1')">
+                <span class="example-tag">SPAM</span>
+                Win a free iPhone!
+              </button>
+              <button class="example-btn example-spam" onclick="loadExample('spam2')">
+                <span class="example-tag">SPAM</span>
+                Claim your prize now
+              </button>
+              <button class="example-btn example-ham" onclick="loadExample('ham1')">
+                <span class="example-tag">HAM</span>
+                Meeting at 3pm today
+              </button>
+              <button class="example-btn example-ham" onclick="loadExample('ham2')">
+                <span class="example-tag">HAM</span>
+                Dinner plans Friday?
+              </button>
+            </div>
+          </div>
+
+          <button class="analyze-btn" id="analyze-btn" onclick="analyzeText()">
+            <span class="btn-content">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              Analyze Message
+            </span>
+            <span class="btn-loader hidden">
+              <span class="spinner"></span>
+              Analyzing...
+            </span>
+          </button>
+        </div>
+
+        <div class="result-section hidden" id="result-section">
+          <div class="result-divider"></div>
+          <div class="result-content" id="result-content">
+          </div>
+        </div>
+      </main>
+
+      <section class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-blue">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <p class="stat-value">90%+</p>
+            <p class="stat-label">Accuracy</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <p class="stat-value">Bi-LSTM</p>
+            <p class="stat-label">Architecture</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-amber">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <p class="stat-value">5,574</p>
+            <p class="stat-label">Training Samples</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-red">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <p class="stat-value">Real-time</p>
+            <p class="stat-label">Detection</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Trained on the SMS Spam Collection dataset &bull; TensorFlow &amp; Keras
+      </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
